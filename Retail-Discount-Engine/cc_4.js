@@ -29,10 +29,10 @@ let products = [
         inventory: 10,
     }
 ];
-for  (let product of products);
+for  (let product of products) {
     let discount = 0;
 
-    switch (products.category) {
+    switch (product.category) {
         case "electronics":
             discount = 0.2;
             break;
@@ -47,21 +47,18 @@ for  (let product of products);
             break;
             default: discount = 0;
     }
-    products.price = products.price * (1 - discount);
-
+    product.price = product.price * (1 - discount);
+}
     let customers = ["regular", "student", "senior"];
     for (let i = 0; i < customers.length; i++) {
         let totalCartvalue = 0;
         let customerType = customers[i];
     
-
-
-
-    
     for (let product of products) 
-        if (product.inventory > 0) 
+        if (product.inventory > 0) {
             totalCartvalue += product.price;
-            products.inventory--;
+            product.inventory--; 
+        }
     
     let extraoff = 0;
     if (customerType === "student") {
@@ -81,5 +78,5 @@ totalCartvalue = totalCartvalue * (1 - extraoff);
     console.log("All Products Details (After Discounts):");
     for (let [index, product] of Object.entries(products)) {
         let {name, category, price, inventory} = product; 
-        console.log(`Product ${index + 1}: Name: ${name}, Category: ${category}, Price: $${price.toFixed(2)}, Inventory remaining: ${inventory.toFixed(0)}`);
+        console.log(`Product ${index + 1}: Name: ${product.name}, Category: ${product.category}, Price: $ ${product.price.toFixed(1)}, Inventory remaining: ${product.inventory.toFixed(1)}`);
      }
